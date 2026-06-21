@@ -1,0 +1,80 @@
+主题：流变学基础
+
+流变学（Rheology）是研究材料在应力作用下流动与变形规律的科学。"Rheology"一词源自希腊语 rheo（流动）+ logos（科学），由 Eugene Bingham 于 1920 年创造。对于软物质而言，流变学是理解其力学行为的核心工具。
+
+基本概念：
+- 应力（Stress，σ）：单位面积上的力，单位 Pa（= N/m²）。分为剪切应力 τ 和正应力 σ_N。
+- 应变（Strain，γ 或 ε）：材料在应力作用下相对形变的度量，无量纲。剪切应变 γ = Δx/h。
+- 应变速率（剪切速率，Shear Rate，γ̇）：单位时间的应变变化率，单位 s⁻¹。
+- 黏度（Viscosity，η）：流体抵抗流动的能力，定义为剪切应力与剪切速率的比值 η = τ/γ̇，单位 Pa·s。水的黏度约 1 mPa·s。
+- 弹性模量（Elastic Modulus）：材料抵抗弹性形变的能力。剪切弹性模量 G（单位 Pa），杨氏模量 E = 2G(1+ν)，ν 为泊松比（不可压缩材料 ν ≈ 0.5）。
+- 复数模量 G* = G' + iG''：G' 为储能模量（弹性部分），G'' 为损耗模量（黏性部分）。损耗角正切 tan δ = G''/G'，tan δ > 1 表示黏性主导，tan δ < 1 表示弹性主导。
+
+关键无量纲数：
+- 德博拉数（Deborah Number, De）：De = τ_relax / τ_obs（材料弛豫时间/观察时间）。De ≪ 1：材料表现为流体；De ≫ 1：材料表现为固体。"山在上帝面前流动"——即使山脉，在足够长的地质时间尺度下也会流动，这是一句常被引用的古语（来自先知底波拉之歌）来解释流变学的本质。
+- 魏森贝格数（Weissenberg Number, Wi）：Wi = τ_relax · γ̇（弛豫时间 × 剪切速率）。衡量弹性效应相对于黏性效应的重要性。Wi > 1 时弹性效应显著。
+- 佩克莱数（Péclet Number, Pe）：Pe = τ_diff / τ_flow = γ̇a²/D，比较对流与扩散。Pe ≪ 1：布朗运动主导；Pe ≫ 1：对流主导。
+- 雷诺数（Reynolds Number, Re）：Re = ρvL/η。软物质中通常 Re ≪ 1（蠕动流/Stokes流），惯性可忽略。
+
+经典的力学模型：
+
+1. 理想弹性体（胡克弹簧，Hookean Spring）：
+   应力与应变成正比：σ = G·γ
+   能量完全可恢复。
+
+2. 理想黏性流体（牛顿阻尼器，Newtonian Dashpot）：
+   应力与应变速率成正比：σ = η·(dγ/dt)
+   能量完全耗散。
+
+3. 麦克斯韦模型（Maxwell Model，弹簧+阻尼器串联）：
+   描述应力松弛现象：在恒定应变下，应力随时间指数衰减。
+   σ(t) = σ₀·exp(-t/τ)，其中 τ = η/G 为松弛时间（Maxwell 松弛时间）。
+   麦克斯韦模型是最简单的黏弹性模型，能定性描述流体的应力松弛，但不能描述蠕变行为（恒定应力下形变随时间的变化）。
+
+4. 开尔文-沃伊特模型（Kelvin-Voigt Model，弹簧+阻尼器并联）：
+   描述蠕变行为：在恒定应力下，形变随时间逐渐增大并趋于平衡值。
+   γ(t) = (σ₀/G)·[1 - exp(-t/τ)]，其中 τ = η/G 为推迟时间。
+   能描述蠕变但不能描述应力松弛（因为在恒定应变下，阻尼器被锁定，弹簧提供恒定应力）。
+
+5. 标准线性固体模型（Zener Model / Three-Parameter Model）：
+   麦克斯韦单元 + 弹簧并联（或 Kelvin-Voigt 单元 + 弹簧串联）。能同时描述应力松弛和蠕变，是描述黏弹性固体最简模型。
+
+6. 伯格斯模型（Burgers Model）：
+   麦克斯韦单元 + Kelvin-Voigt 单元串联（四参数模型）。能同时描述蠕变和蠕变回复（施加恒定应力后撤去，部分形变回复，部分永久残余）。
+
+Boltzmann 叠加原理：
+- 线性黏弹性范围内，材料对复杂形变的响应可以通过对历史响应的线性叠加获得。
+- 应力响应：σ(t) = ∫₀^t G(t-t')·γ̇(t') dt'，其中 G(t) 为松弛模量。
+- 这是线性黏弹性理论的核心，允许通过阶跃实验（应力松弛或蠕变）来预测材料对任意时间相关形变的响应。
+
+时温叠加原理（Time-Temperature Superposition, TTS）：
+- 高分子材料的黏弹性函数在不同温度下的测量曲线，可以通过水平位移因子 a_T 叠合成一条主曲线（Master Curve），覆盖极宽的频率/时间范围。
+- 位移因子满足 WLF 方程（Williams-Landel-Ferry）：log a_T = -C₁(T - T_ref) / (C₂ + T - T_ref)。在 Tg 附近，C₁ ≈ 17.44，C₂ ≈ 51.6 K（通用常数），T_ref = Tg。
+- TTS 建立在"温度仅加速或减速所有分子运动过程而不改变其相互比例"的假设上。
+
+软物质中常见的流变行为：
+
+- 牛顿流体（Newtonian Fluid）：黏度与剪切速率无关，η = 常数。如水、甘油、低浓度高分子溶液。
+- 剪切变稀（Shear Thinning / 假塑性 Pseudoplastic）：黏度随剪切速率增加而降低。如番茄酱在摇晃后变稀、涂料在刷涂时变稀。原因是剪切使微观结构发生取向或破裂（如高分子链沿流场方向伸展、胶体团簇解聚）。
+- 剪切增稠（Shear Thickening / 胀流性 Dilatant）：黏度随剪切速率增加而增大。如玉米淀粉与水的混合物（Oobleck）在快速搅拌时变硬，人可以在上面快速奔跑。原因是粒子在高剪切下形成"水力团簇（Hydroclusters）"。
+- 宾汉流体（Bingham Plastic）：具有屈服应力 σ_y，应力超过屈服应力后才开始流动，之后为牛顿型流动。如牙膏（在挤出前保持形状）、番茄酱、泥浆。更一般的 Herschel-Bulkley 模型：σ = σ_y + K·γ̇^n。
+- 触变性（Thixotropy）：在恒定剪切速率下，黏度随时间逐渐降低（结构的破坏）；停止剪切后黏度又逐渐恢复（结构的重建）。如酸奶、某些油漆。触变性要求材料具有"记忆"——剪切历史影响当前状态。
+- 反触变性（Rheopexy / Anti-Thixotropy）：在恒定剪切速率下，黏度随时间逐渐增加。
+- 魏森贝格效应（Weissenberg Effect / 爬杆效应）：黏弹性流体在旋转杆周围不因离心力而下降反而爬升。这是法向应力差（N₁ = σ_xx - σ_yy > 0）的表现，源于高分子链沿流线方向的拉伸。
+
+流变学在软物质研究中的应用：
+- 表征凝胶的强度和凝胶化动力学（G' 和 G'' 随时间/频率的变化）
+- 评价乳液的长期稳定性和触变性
+- 研究高分子溶液的黏弹性和分子量分布
+- 优化涂料、油墨、化妆品的使用性能（流平性、抗流挂性）
+- 食品口感（咀嚼感、顺滑感、稠度）的量化表征
+- 血液流变学（血管疾病诊断）
+
+参考书推荐：
+1. Rheology: Principles, Measurements, and Applications —— Christopher W. Macosko, Wiley-VCH, 1994（流变学经典教材）。
+2. The Structure and Rheology of Complex Fluids —— Ronald G. Larson, Oxford, 1999。
+3. Understanding Viscoelasticity: An Introduction to Rheology —— Nhan Phan-Thien, Springer, 2013。
+4. Rheophysics: The Deformation and Flow of Matter —— Patrick Oswald, Cambridge, 2009。
+5. Dynamics of Polymeric Liquids (Vol. 1 & 2) —— R. B. Bird, C. F. Curtiss, R. C. Armstrong, O. Hassager, Wiley, 1987。
+
+关键词：流变学、应力、应变、黏度、黏弹性、剪切变稀、触变性、麦克斯韦模型、开尔文-沃伊特模型、Boltzmann 叠加原理、时温叠加、WLF 方程、德博拉数、魏森贝格效应、屈服应力
